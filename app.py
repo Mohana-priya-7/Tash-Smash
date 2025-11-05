@@ -1,5 +1,4 @@
 from flask import Flask,render_template,redirect,request
-from flask_scss import Scss
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone 
 import pytz 
@@ -24,7 +23,6 @@ def local_time_filter(dt, tz):
     # 3. Format the output to the desired string, including 12-hour clock and AM/PM
     return dt_local.strftime('%d-%m-%Y %I:%M:%S %p')
 # --- END TIMEZONE CONFIGURATION ---
-Scss(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
 db = SQLAlchemy(app)
 #Data Class ~ Row of Data
